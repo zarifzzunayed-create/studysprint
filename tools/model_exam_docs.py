@@ -3,7 +3,8 @@
 
     python3 tools/model_exam_docs.py data/model-exams/ap-calculus-bc-u4-exam1.json
 
-Output goes to docs/model-exams/<exam id>/. Math stays as $...$ LaTeX, which GitHub and most Markdown viewers render.
+Output goes to docs/model-exams/<series>/<label>/ (for example ap-calculus-bc-u4/test-1/), or docs/model-exams/<id>/ for an exam
+with no series. Math stays as $...$ LaTeX, which GitHub and most Markdown viewers render.
 The JSON file is the source of truth: edit it, then run this again.
 """
 import json, os, sys
@@ -26,7 +27,7 @@ def header(e, kind):
     mc, fr = e["sections"]; tm = e["suggestedTimeMinutes"]
     return [
         "# %s" % e["title"], "", "**%s**" % kind, "",
-        "| Section | Questions | Points | Suggested time |", "|---|---|---|---|",
+        "| Section | Questions | Points | %s |" % e.get("timeLabel", "Suggested time"), "|---|---|---|---|",
         "| %s | %d | %d | %d minutes |" % (mc["title"], len(mc["questions"]), mc["points"], tm["multipleChoice"]),
         "| %s | %d | %d | %d minutes |" % (fr["title"], len(fr["questions"]), fr["points"], tm["freeResponse"]),
         "| **Total** | **%d** | **%d** | **%d minutes** |" % (len(mc["questions"]) + len(fr["questions"]), e["totalPoints"], tm["total"]), "",
@@ -80,9 +81,10 @@ def key(e):
 
 
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "model-exams", "ap-calculus-bc-u4-exam1.json")
+    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "model-exams", "ap-calculus-bc-u4-test1.json")
     e = json.load(open(src, encoding="utf-8"))
-    d = os.path.join(ROOT, "docs", "model-exams", e["id"]); os.makedirs(d, exist_ok=True)
+    d = os.path.join(ROOT, "docs", "model-exams", *([e["series"], e["label"].lower().replace(" ", "-")] if e.get("series") else [e["id"]]))
+    os.makedirs(d, exist_ok=True)
     for name, text in (("student-booklet.md", student(e)), ("teacher-key.md", key(e))):
         open(os.path.join(d, name), "w", encoding="utf-8").write(text)
         print("wrote", os.path.relpath(os.path.join(d, name), ROOT))

@@ -2,9 +2,9 @@
 // part) and a teacher key. Math is typeset with KaTeX.
 //
 //   npm install --prefix /some/scratch/dir katex@0.16.11
-//   KATEX_DIR=/some/scratch/dir/node_modules/katex node tools/model_exam_pdf.js data/model-exams/ap-calculus-bc-u4-exam1.json
+//   KATEX_DIR=/some/scratch/dir/node_modules/katex node tools/model_exam_pdf.js data/model-exams/ap-calculus-bc-u4-test1.json
 //
-// Output: docs/model-exams/<exam id>/student-booklet.pdf and teacher-key.pdf. Uses the Playwright that the test suite
+// Output: docs/model-exams/<series>/<label>/ (for example ap-calculus-bc-u4/test-1/) student-booklet.pdf and teacher-key.pdf. Uses the Playwright that the test suite
 // already uses. The JSON file is the source of truth.
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..');
@@ -13,7 +13,18 @@ const katex = require(KATEX_DIR);
 const { chromium } = require('playwright');
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const tex = s => s.split('$').map((seg, i) => i % 2 ? katex.renderToString(seg, { throwOnError: true }) : esc(seg)).join('');
+// Math is typeset with KaTeX; punctuation right after a formula stays on the formula's line.
+const tex = s => {
+  const segs = s.split('$'); let out = '';
+  for (let i = 0; i < segs.length; i++) {
+    if (i % 2 === 0) { out += esc(segs[i]); continue; }
+    const punct = (segs[i + 1] || '').match(/^[.,;:?)]+/);
+    const math = katex.renderToString(segs[i], { throwOnError: true });
+    if (punct) { out += '<span style="white-space:nowrap">' + math + esc(punct[0]) + '</span>'; segs[i + 1] = segs[i + 1].slice(punct[0].length); }
+    else out += math;
+  }
+  return out;
+};
 const pts = n => n + (n === 1 ? ' point' : ' points');
 const L = 'ABCD';
 const table = tb => '<table class="data"><tr>' + tb.columns.map(c => '<th>' + tex(c) + '</th>').join('') + '</tr>' +
@@ -22,7 +33,7 @@ const table = tb => '<table class="data"><tr>' + tb.columns.map(c => '<th>' + te
 function header(e, kind) {
   const [mc, fr] = e.sections, tm = e.suggestedTimeMinutes;
   return `<header><p class="kind">${esc(kind)}</p><h1>${esc(e.title)}</h1>
-  <table class="info"><tr><th>Section</th><th>Questions</th><th>Points</th><th>Suggested time</th></tr>
+  <table class="info"><tr><th>Section</th><th>Questions</th><th>Points</th><th>${esc(e.timeLabel || 'Suggested time')}</th></tr>
   <tr><td>${esc(mc.title)}</td><td>${mc.questions.length}</td><td>${mc.points}</td><td>${tm.multipleChoice} min</td></tr>
   <tr><td>${esc(fr.title)}</td><td>${fr.questions.length}</td><td>${fr.points}</td><td>${tm.freeResponse} min</td></tr>
   <tr class="tot"><td>Total</td><td>${mc.questions.length + fr.questions.length}</td><td>${e.totalPoints}</td><td>${tm.total} min</td></tr></table>
@@ -85,9 +96,10 @@ table.rubric { width: 100%; } table.rubric td { text-align: left; font-size: 9.5
 `;
 
 (async () => {
-  const src = process.argv[2] || path.join(ROOT, 'data', 'model-exams', 'ap-calculus-bc-u4-exam1.json');
+  const src = process.argv[2] || path.join(ROOT, 'data', 'model-exams', 'ap-calculus-bc-u4-test1.json');
   const e = JSON.parse(fs.readFileSync(src, 'utf8'));
-  const out = path.join(ROOT, 'docs', 'model-exams', e.id); fs.mkdirSync(out, { recursive: true });
+  const out = path.join(ROOT, 'docs', 'model-exams', ...(e.series ? [e.series, e.label.toLowerCase().replace(/ /g, '-')] : [e.id]));
+  fs.mkdirSync(out, { recursive: true });
   const cssDir = path.join(KATEX_DIR, 'dist');
   const katexCss = fs.readFileSync(path.join(cssDir, 'katex.min.css'), 'utf8');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'model-exam-'));

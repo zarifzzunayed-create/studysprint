@@ -1,8 +1,10 @@
 {
- "id": "ap-calculus-bc-u4-exam1",
+ "id": "ap-calculus-bc-u4-test1",
+ "series": "ap-calculus-bc-u4",
+ "label": "Test 1",
  "courseId": "ap-calculus-bc",
  "unitId": "u4",
- "title": "AP Calculus BC Unit 4 Model Exam: Contextual Applications of Differentiation",
+ "title": "AP Calculus BC Unit 4 Model Exam, Test 1: Contextual Applications of Differentiation",
  "version": "1.0",
  "written": "2026-12-10",
  "framework": {
@@ -26,6 +28,7 @@
  "mathFormat": "Text fields may contain inline LaTeX between $...$ (KaTeX- and MathJax-compatible). Table cells use the same convention.",
  "calculator": "not permitted",
  "calculatorNote": "Every question is written to be done without a calculator, like Section I Part A and Section II Part B of the AP exam.",
+ "timeLabel": "Suggested time",
  "suggestedTimeMinutes": {
   "multipleChoice": 16,
   "freeResponse": 44,
@@ -659,7 +662,7 @@
  "sourceType": "original",
  "isOriginal": true,
  "licenseOrRights": "Original questions written for StudySprint. No College Board questions, stimuli, or scoring guidelines were copied or adapted; the scoring-guideline format imitates the general style of AP free-response scoring.",
- "reviewStatus": "Answers recomputed by tools/checks/recompute/model_exam_calc_bc_u4.py. Not yet reviewed by a calculus teacher.",
+ "reviewStatus": "Answers recomputed by tools/checks/recompute/model_exam_calc_bc_u4_test1.py. Not yet reviewed by a calculus teacher.",
  "blueprint": [
   {
    "topic": "4.1",

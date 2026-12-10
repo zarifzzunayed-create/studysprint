@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Recomputes every answer in the AP Calculus BC Unit 4 model exam (offline; needs `pip install sympy`).
-Run: python3 tools/checks/recompute/model_exam_calc_bc_u4.py
+"""Recomputes every answer in the AP Calculus BC Unit 4 model exam, Test 1 (offline; needs `pip install sympy`).
+Run: python3 tools/checks/recompute/model_exam_calc_bc_u4_test1.py
 
 The functions and tables are taken from the exam file itself (functions are checked to appear in the stems), and each
 answer is worked out here independently: limits with sympy.limit (not L'Hospital's Rule), related rates by implicit
@@ -12,7 +12,7 @@ import json, os, re, sys
 import sympy as sp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-E = json.load(open(os.path.join(ROOT, "data", "model-exams", "ap-calculus-bc-u4-exam1.json"), encoding="utf-8"))
+E = json.load(open(os.path.join(ROOT, "data", "model-exams", "ap-calculus-bc-u4-test1.json"), encoding="utf-8"))
 MC = {q["number"]: q for q in E["sections"][0]["questions"]}
 FR = {q["number"]: q for q in E["sections"][1]["questions"]}
 fails, n = [], 0
@@ -60,23 +60,23 @@ def table(qn):
 
 
 # ---------------- multiple choice ----------------
-q = MC[2]; shown(q["stem"], "A(t) = 0.5t^2"); shown(q["stem"], "B(t) = 6t - 0.1t^2")
+q = MC[2]; shown(q["stem"], "time $t = 5$ seconds"); shown(q["stem"], "A(t) = 0.5t^2"); shown(q["stem"], "B(t) = 6t - 0.1t^2")
 A, B = sp.Rational(1, 2) * t**2, 6 * t - sp.Rational(1, 10) * t**2
 check("MC 2", A.subs(t, 5) < B.subs(t, 5) and sp.diff(A, t).subs(t, 5) == sp.diff(B, t).subs(t, 5) and q["correctAnswer"] == 2
       and A.subs(t, 0) == B.subs(t, 0) == 0 and all(sp.diff(B, t).subs(t, s) > 0 for s in range(11)), "positions or velocities at t = 5")
 
-q = MC[3]; shown(q["stem"], "PV = 600")
+q = MC[3]; shown(q["stem"], "PV = 600"); shown(q["stem"], "V = 20"); shown(q["stem"], "rate of 2 liters per minute")
 Pt, Vt = sp.Function("P")(t), sp.Function("V")(t)
 dP = sp.solve(sp.diff(Pt * Vt - 600, t), sp.diff(Pt, t))[0].subs({sp.diff(Vt, t): 2, Pt: sp.Rational(600, 20), Vt: 20})
 check("MC 3", dP == -3 and "decreasing at a rate of 3 kPa" in q["choices"][q["correctAnswer"]], "dP/dt = %s" % dP)
 
-q = MC[4]; shown(q["stem"], "f(x) = \\sqrt{2x + 5}")
+q = MC[4]; shown(q["stem"], "f(x) = \\sqrt{2x + 5}"); shown(q["stem"], "x = 2"); shown(q["stem"], "f(2.3)"); shown(q["stem"], "concave down")
 f = sp.sqrt(2 * x + 5); approx = f.subs(x, 2) + sp.diff(f, x).subs(x, 2) * sp.Rational(3, 10)
 concave_down = sp.simplify(sp.diff(f, x, 2)) .subs(x, 2) < 0
 over = approx > f.subs(x, sp.Rational(23, 10))
 check("MC 4", approx == sp.Rational(31, 10) and concave_down and over and q["choices"][q["correctAnswer"]].startswith("3.1, which is an overestimate"), "approx %s" % approx)
 
-q = MC[5]; shown(q["stem"], "s(V) = \\sqrt[3]{V}")
+q = MC[5]; shown(q["stem"], "s(V) = \\sqrt[3]{V}"); shown(q["stem"], "V = 8"); shown(q["stem"], "volume 8.3")
 s_ = sp.cbrt(V); mc_value(5, s_.subs(V, 8) + sp.diff(s_, V).subs(V, 8) * sp.Rational(3, 10))
 
 q = MC[6]; shown(q["stem"], "\\frac{e^{3x} - 1 - 3x}{x^2}"); mc_value(6, sp.limit((sp.exp(3 * x) - 1 - 3 * x) / x**2, x, 0))
@@ -86,6 +86,7 @@ check("MC 1", "decreasing at a rate of 12 gallons per hour" in MC[1]["choices"][
 
 # ---------------- free response ----------------
 T1, v = table(1); v = dict(zip(T1, v))
+shown(FR[1]["parts"][0]["prompt"], "t = 12"); shown(FR[1]["parts"][1]["prompt"], "0 \\le t \\le 8")
 in_solution(1, "a", sp.Rational(v[16] - v[8], 8))
 in_solution(1, "b", sp.Rational(v[8] - v[0], 8))
 check("FR 1c", v[12] > 0 and (v[16] - v[8]) < 0 and "decreasing" in FR[1]["parts"][2]["solution"], "signs at t = 12")
@@ -96,12 +97,15 @@ dV = sp.diff(sp.pi * rt**2 * ht / 3, t)                               # product 
 dr_, dh_ = sp.symbols("dr dh")
 dVs = dV.subs({sp.diff(rt, t): dr_, sp.diff(ht, t): dh_})
 rate = lambda depth: sp.solve(dVs.subs({dr_: dh_ / 2, rt: sp.Rational(depth, 2), ht: depth}) + 4 * sp.pi, dh_)[0]   # r = h/2 from 6/12
+for prt in FR[2]["parts"][:3]: shown(prt["prompt"], "depth is 4 feet")
+shown(FR[2]["parts"][3]["prompt"], "depth is 2 feet")
 dh4 = rate(4); in_solution(2, "a", dh4)
 in_solution(2, "b", dh4 / 2)
 in_solution(2, "c", sp.simplify(2 * sp.pi * 2 * dh4 / 2))
 check("FR 2d", rate(2) == -4 and sp.Abs(rate(2)) > sp.Abs(dh4), "depth rate at h = 2 is %s" % rate(2))
 
 T3, temp = table(3); T = dict(zip(T3, temp))
+shown(FR[3]["parts"][0]["prompt"], "0 \\le t \\le 25"); shown(FR[3]["parts"][1]["prompt"], "5 \\le t \\le 15"); shown(FR[3]["parts"][2]["prompt"], "T'(10) = -3.6"); shown(FR[3]["parts"][2]["prompt"], "t = 12")
 in_solution(3, "a", sp.Rational(T[25] - T[0], 25))
 in_solution(3, "b", sp.Rational(T[15] - T[5], 10))
 in_solution(3, "c", T[10] + sp.Rational(-36, 10) * 2)
@@ -116,6 +120,7 @@ check("FR 4a", left == sp.Interval.open(1, 3), str(left))
 faster = sp.solve_univariate_inequality(vv * aa > 0, t, relational=False).intersect(sp.Interval.open(0, 5))
 check("FR 4b", faster == sp.Union(sp.Interval.open(1, 2), sp.Interval.open(3, 5)), str(faster))
 dist = sp.integrate(sp.Abs(vv), (t, 0, 4))                             # integral used only as an independent check
+shown(FR[4]["parts"][2]["prompt"], "0 \\le t \\le 4")
 in_solution(4, "c", sp.nsimplify(dist))
 
 cols = FR[5]["table"]["columns"]; rows = FR[5]["table"]["rows"]

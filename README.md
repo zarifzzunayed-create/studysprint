@@ -89,11 +89,15 @@ See the "How questions are chosen" and "How the evidence label is defined" panel
 
 ## Model exams
 
-`data/model-exams/` holds full-length unit exams for a separate test module. Each file has the questions, answer key, worked solutions, AP-style scoring guidelines (points per part with notes), topic and skill tags, and a topic blueprint. Math is written as LaTeX between `$...$`, for KaTeX or MathJax. The site does not display these files yet.
+`data/model-exams/` holds full-length unit exams for a separate test module. Each file has the questions, answer key, worked solutions, AP-style scoring guidelines (points per part with notes), topic and skill tags, and a topic blueprint. Math is written as LaTeX between `$...$`, for KaTeX or MathJax. Exams in a set share a `series` and are told apart by `label` (`Test 1`, `Test 2`). The site does not display these files yet.
 
-- `ap-calculus-bc-u4-exam1.json`: AP Calculus BC Unit 4. 8 multiple-choice and 5 free-response questions, 34 points, no calculator.
-- `python3 tools/model_exam_docs.py <file>` writes a student booklet and a teacher key as Markdown to `docs/model-exams/<id>/`. `tools/model_exam_pdf.js` writes the same two documents as print-ready PDFs (see the comment at its top for the KaTeX install).
-- `tools/checks/recompute/model_exam_calc_bc_u4.py` recomputes every answer.
+| File | Exam | Format | Time |
+|---|---|---|---|
+| `ap-calculus-bc-u4-test1.json` | AP Calculus BC Unit 4, Test 1 | 8 multiple choice, 5 free response; 34 points; no calculator | 60 minutes, suggested |
+| `ap-calculus-bc-u4-test2.json` | AP Calculus BC Unit 4, Test 2: same topics, moderately harder, three related-rates problems | 8 multiple choice, 5 free response; 34 points; no calculator | 42 minutes, allotted |
+
+- `python3 tools/model_exam_docs.py <file>` writes a student booklet and a teacher key as Markdown to `docs/model-exams/<series>/<label>/` (for example `docs/model-exams/ap-calculus-bc-u4/test-2/`). `tools/model_exam_pdf.js <file>` writes the same two documents as print-ready PDFs (see the comment at its top for the KaTeX install).
+- `tools/checks/recompute/model_exam_calc_bc_u4_test1.py` and `..._test2.py` recompute every answer.
 
 ## Content checks
 
