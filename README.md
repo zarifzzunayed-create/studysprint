@@ -87,6 +87,14 @@ See the "How questions are chosen" and "How the evidence label is defined" panel
 - Merge rules (`js/backup.js`): a question on both sides keeps the whole record with more attempts (the newer one on a tie), never a mix; a unit on both sides keeps the device's level, streak, range, and seen-question list, taking only a newer confidence rating or warm-up result from the backup, and per practice test the history with more submissions (the newer one on a tie); sessions are combined by id (the device's copy wins) and capped at the 50 most recent; this device's unfinished sets are kept. Replace swaps in the backup and drops unfinished sets. Before a restore, a unit reset, or "clear all", the current progress is copied to `studysprint:v3:backup`, so the last change can be undone.
 - If storage is blocked (some private windows), the site still works for the open tab and says that progress will be lost unless a backup is downloaded.
 
+## Model exams
+
+`data/model-exams/` holds full-length unit exams for a separate test module. Each file has the questions, answer key, worked solutions, AP-style scoring guidelines (points per part with notes), topic and skill tags, and a topic blueprint. Math is written as LaTeX between `$...$`, for KaTeX or MathJax. The site does not display these files yet.
+
+- `ap-calculus-bc-u4-exam1.json`: AP Calculus BC Unit 4. 8 multiple-choice and 5 free-response questions, 34 points, no calculator.
+- `python3 tools/model_exam_docs.py <file>` writes a student booklet and a teacher key as Markdown to `docs/model-exams/<id>/`. `tools/model_exam_pdf.js` writes the same two documents as print-ready PDFs (see the comment at its top for the KaTeX install).
+- `tools/checks/recompute/model_exam_calc_bc_u4.py` recomputes every answer.
+
 ## Content checks
 
 `tools/checks/` holds audit scripts for the question bank (answer cues, quoted phrases, outline drift against College Board's pages, links, public-domain quotations, and recomputed arithmetic). See `tools/checks/README.md`; audit findings are in `CONTENT_AUDIT.md`.

@@ -1,6 +1,6 @@
 Command: python3 tools/build.py && node tests/run-all.js
-Run: 2026-11-16T02:37:14Z, Node v22.22.0, Playwright 1.56.1, Chromium headless
-Build stamp: aa7f65c6eb
+Run: 2026-12-10T21:32:32Z, Node v22.23.5, Playwright 1.63.0, Chromium headless
+Build stamp: 045c0bfbda
 
 t1_catalog    34 passed 
 t2_learn      21 passed 
