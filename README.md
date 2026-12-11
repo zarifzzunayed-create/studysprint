@@ -95,9 +95,11 @@ See the "How questions are chosen" and "How the evidence label is defined" panel
 |---|---|---|---|
 | `ap-calculus-bc-u4-test1.json` | AP Calculus BC Unit 4, Test 1 | 8 multiple choice, 5 free response; 34 points; no calculator | 60 minutes, suggested |
 | `ap-calculus-bc-u4-test2.json` | AP Calculus BC Unit 4, Test 2: same topics, moderately harder, three related-rates problems | 8 multiple choice, 5 free response; 34 points; no calculator | 42 minutes, allotted |
+| `ap-statistics-u2-test1.json` | AP Statistics Unit 2, Test 1: probability, topics 2.3 to 2.7 (Fall 2026 CED), with a review guide | 10 multiple choice (questions 4 to 6 are a set), 1 free response in two parts; 15 points; calculator permitted | 35 minutes, suggested |
 
-- `python3 tools/model_exam_docs.py <file>` writes a student booklet and a teacher key as Markdown to `docs/model-exams/<series>/<label>/` (for example `docs/model-exams/ap-calculus-bc-u4/test-2/`). `tools/model_exam_pdf.js <file>` writes the same two documents as print-ready PDFs (see the comment at its top for the KaTeX install).
-- `tools/checks/recompute/model_exam_calc_bc_u4_test1.py` and `..._test2.py` recompute every answer.
+- Optional fields: `sets` (multiple-choice questions that share an introduction and a table), a question's or part's own `table`, free-response `subparts` scored one point at a time with decision rules, `formulaReference` (printed in the student booklet), and `reviewGuide`.
+- `python3 tools/model_exam_docs.py <file>` writes a student booklet and a teacher key (and a review guide, when the file has one) as Markdown to `docs/model-exams/<series>/<label>/` (for example `docs/model-exams/ap-calculus-bc-u4/test-2/`). `tools/model_exam_pdf.js <file>` writes the same two documents as print-ready PDFs (see the comment at its top for the KaTeX install).
+- `tools/checks/recompute/model_exam_calc_bc_u4_test1.py`, `..._test2.py`, and `model_exam_stats_u2_test1.py` recompute every answer.
 
 ## Content checks
 

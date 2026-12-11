@@ -1,0 +1,694 @@
+{
+ "id": "ap-statistics-u2-test1",
+ "series": "ap-statistics-u2",
+ "label": "Test 1",
+ "courseId": "ap-statistics",
+ "unitId": "u2",
+ "title": "AP Statistics Unit 2 Model Exam, Test 1: Probability (Topics 2.3 to 2.7)",
+ "version": "1.0",
+ "written": "2026-12-11",
+ "framework": {
+  "source": "AP Statistics Course and Exam Description, effective Fall 2026 (current PDF on AP Central), Unit 2: Probability, Random Variables, and Probability Distributions, topics 2.3-2.7",
+  "url": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf",
+  "topics": {
+   "2.3": "Estimating Probabilities Using Simulation",
+   "2.4": "Introduction to Probability",
+   "2.5": "Mutually Exclusive Events",
+   "2.6": "Conditional Probability",
+   "2.7": "Independent Events and Unions of Events"
+  },
+  "scopeNotes": [
+   "Covers learning objectives 2.3.A, 2.4.A, 2.5.A, 2.6.A, and 2.7.A only. Random variables, the binomial distribution, and the normal distribution (topics 2.8 to 2.10) are not assessed; part B uses a simulation, not a binomial formula.",
+   "Questions 4 to 6 form a multiple-choice set on one stimulus, as the revised exam's multiple-choice section includes set-based questions.",
+   "The free-response question is scored analytically, one point at a time, with decision rules for each point, following the format of the Fall 2026 exam's scoring guidelines (each AP free-response question there is worth 10 points; this one is shorter).",
+   "Calculations follow the CED's expectation that work shows the structure of the rule, the substituted values, and the answer."
+  ]
+ },
+ "mathFormat": "Text fields may contain inline LaTeX between $...$ (KaTeX- and MathJax-compatible). Table cells use the same convention.",
+ "calculator": "permitted",
+ "calculatorNote": "A graphing calculator with statistical capabilities is expected, as on both sections of the AP exam.",
+ "formulaReference": [
+  "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$",
+  "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$"
+ ],
+ "formulaReferenceNote": "Probability formulas as given on the AP Statistics formula sheet.",
+ "timeLabel": "Suggested time",
+ "suggestedTimeMinutes": {
+  "multipleChoice": 22,
+  "freeResponse": 13,
+  "total": 35,
+  "note": "Suggested only; scaled from AP pacing (42 multiple-choice questions in 90 minutes, about 2.1 minutes each; a 10-point free-response question in about 22.5 minutes, about 2.25 minutes per point)."
+ },
+ "totalPoints": 15,
+ "scoring": "Multiple choice: 1 point each, no penalty for wrong answers. Free response: 5 points, one per subpart, each earned independently according to its decision rules.",
+ "sections": [
+  {
+   "id": "mc",
+   "title": "Section I: Multiple Choice",
+   "points": 10,
+   "directions": "Choose the best answer for each question. A graphing calculator is permitted.",
+   "sets": [
+    {
+     "id": "set-commute",
+     "questions": [
+      4,
+      5,
+      6
+     ],
+     "intro": "Questions 4 to 6 refer to the following information. A high school surveyed random samples of 100 juniors and 100 seniors about the primary way each student gets to school. Each student reported exactly one primary way. The results are shown in the table. Suppose one of the 200 surveyed students is selected at random.",
+     "table": {
+      "columns": [
+       "Grade",
+       "Bus",
+       "Car",
+       "Walk or bike",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Junior",
+        "38",
+        "40",
+        "22",
+        "100"
+       ],
+       [
+        "Senior",
+        "22",
+        "62",
+        "16",
+        "100"
+       ],
+       [
+        "Total",
+        "60",
+        "102",
+        "38",
+        "200"
+       ]
+      ]
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "stat-u2-t1-mc1",
+     "number": 1,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.3",
+     "skill": "4.D",
+     "stem": "A basketball player makes 80% of her free throws in the long run, and the results of her free throws are independent of one another. Which of the following statements is true?",
+     "choices": [
+      "Over a very large number of free throws, the proportion she makes will get closer and closer to 0.80.",
+      "In any set of 10 free throws, she will make exactly 8 of them, because 80% of 10 is 8.",
+      "After she misses two free throws in a row, she is more likely than usual to make the next one.",
+      "After her first 5 free throws of a game, the proportion she has made will be very close to 0.80."
+     ],
+     "correctAnswer": 0,
+     "explanation": "A probability is a long-run relative frequency. By the law of large numbers, for independent trials the proportion of free throws made approaches 0.80 as the number of free throws grows.",
+     "choiceExplanations": [
+      "",
+      "Probability describes the long run, not a guarantee for a short set: she could make 6, 7, 9, or 10 of 10.",
+      "Because the free throws are independent, earlier misses do not change the probability of the next make (she is not \"due\").",
+      "The law of large numbers applies to many trials; after only 5 free throws the proportion can easily be far from 0.80 (for example, 3 of 5)."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc2",
+     "number": 2,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.3",
+     "skill": "3.C",
+     "stem": "At a grocery store, 35% of customers use a loyalty card. A manager wants to use a table of random digits to simulate whether each of the next 20 customers uses a loyalty card. Which of the following is a correct way to assign digits to simulate one customer?",
+     "choices": [
+      "Use one digit: 0 to 3 represents using a card, and 4 to 9 represents not using a card.",
+      "Use a pair of digits: 00 to 34 represents using a card, and 35 to 99 represents not using a card.",
+      "Use a pair of digits: 00 to 35 represents using a card, and 36 to 99 represents not using a card.",
+      "Use a pair of digits: 00 to 34 represents using a card, 35 to 69 represents not using a card, and 70 to 99 is skipped."
+     ],
+     "correctAnswer": 1,
+     "explanation": "Pairs 00 to 99 give 100 equally likely values. Assigning the 35 values 00 to 34 to \"uses a card\" gives a probability of $\\frac{35}{100} = 0.35$.",
+     "choiceExplanations": [
+      "Four of the ten digits gives a probability of 0.40, not 0.35.",
+      "",
+      "The values 00 to 35 are 36 values, which gives a probability of 0.36.",
+      "After skipping 70 to 99, 35 of the 70 remaining values mean \"uses a card\", which gives a probability of 0.50."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc3",
+     "number": 3,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.3",
+     "skill": "3.C",
+     "stem": "A cereal company puts one of 4 different toys, chosen at random with equal probability, in each box. A student simulated buying boxes until all 4 toys were collected and recorded the number of boxes needed. The table shows the results of 100 trials. Based on the simulation, what is the estimated probability that more than 8 boxes are needed to collect all 4 toys?",
+     "table": {
+      "columns": [
+       "Boxes needed",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11 or more",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Number of trials",
+        "9",
+        "15",
+        "14",
+        "13",
+        "12",
+        "9",
+        "7",
+        "21",
+        "100"
+       ]
+      ]
+     },
+     "choices": [
+      "0.12",
+      "0.37",
+      "0.49",
+      "0.63"
+     ],
+     "correctAnswer": 1,
+     "explanation": "More than 8 boxes means 9, 10, or 11 or more boxes: $\\frac{9 + 7 + 21}{100} = \\frac{37}{100} = 0.37$.",
+     "choiceExplanations": [
+      "This is the estimated probability of needing exactly 8 boxes.",
+      "",
+      "This includes the 12 trials that needed exactly 8 boxes; \"more than 8\" does not include 8.",
+      "This is the estimated probability of needing 8 or fewer boxes, the complement of the event asked about."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc4",
+     "number": 4,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.4",
+     "skill": "3.C",
+     "stem": "What is the probability that the selected student does not take the bus?",
+     "set": "set-commute",
+     "choices": [
+      "0.30",
+      "0.51",
+      "0.62",
+      "0.70"
+     ],
+     "correctAnswer": 3,
+     "explanation": "$P(\\text{not bus}) = 1 - P(\\text{bus}) = 1 - \\frac{60}{200} = 0.70$.",
+     "choiceExplanations": [
+      "This is $P(\\text{bus}) = \\frac{60}{200}$, not its complement.",
+      "This is $P(\\text{car}) = \\frac{102}{200}$; students who walk or bike also do not take the bus.",
+      "This is the proportion of juniors who do not take the bus, $\\frac{40 + 22}{100}$; the question is about all 200 students.",
+      ""
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc5",
+     "number": 5,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.5",
+     "skill": "4.B",
+     "stem": "Which of the following correctly justifies that the events \"the selected student takes the bus\" and \"the selected student walks or bikes\" are mutually exclusive?",
+     "set": "set-commute",
+     "choices": [
+      "No student reported both ways as a primary way, so $P(\\text{bus} \\cap \\text{walk or bike}) = 0$.",
+      "$P(\\text{bus}) + P(\\text{walk or bike}) = \\frac{98}{200}$, which is less than 1.",
+      "$P(\\text{bus} \\mid \\text{walk or bike})$ is equal to $P(\\text{bus})$.",
+      "$P(\\text{bus} \\cap \\text{walk or bike})$ is equal to $P(\\text{bus}) \\cdot P(\\text{walk or bike})$."
+     ],
+     "correctAnswer": 0,
+     "explanation": "Two events are mutually exclusive when they cannot occur together, that is, when their joint probability is 0. Each student reported exactly one primary way, so no student is in both events.",
+     "choiceExplanations": [
+      "",
+      "A sum less than 1 does not show that the events cannot occur together.",
+      "Equal conditional and unconditional probabilities would show independence, not mutual exclusivity (and here $P(\\text{bus} \\mid \\text{walk or bike}) = 0$).",
+      "This equation is the condition for independence, not for mutual exclusivity."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc6",
+     "number": 6,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.6",
+     "skill": "3.C",
+     "stem": "Given that the selected student gets to school by car, what is the probability that the student is a senior?",
+     "set": "set-commute",
+     "choices": [
+      "0.310",
+      "0.510",
+      "0.608",
+      "0.620"
+     ],
+     "correctAnswer": 2,
+     "explanation": "$P(\\text{senior} \\mid \\text{car}) = \\frac{P(\\text{senior} \\cap \\text{car})}{P(\\text{car})} = \\frac{62/200}{102/200} = \\frac{62}{102} \\approx 0.608$.",
+     "choiceExplanations": [
+      "This is the joint probability $P(\\text{senior} \\cap \\text{car}) = \\frac{62}{200}$, not a conditional probability.",
+      "This is $P(\\text{car}) = \\frac{102}{200}$.",
+      "",
+      "This is $P(\\text{car} \\mid \\text{senior}) = \\frac{62}{100}$, the conditional probability in the other direction."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc7",
+     "number": 7,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.6",
+     "skill": "3.C",
+     "stem": "A box contains 8 phone chargers, 3 of which are defective. An inspector selects 2 chargers at random, one after the other, without replacement. What is the probability that both selected chargers are defective?",
+     "choices": [
+      "0.107",
+      "0.141",
+      "0.375",
+      "0.536"
+     ],
+     "correctAnswer": 0,
+     "explanation": "By the general multiplication rule, $P(\\text{both defective}) = P(D_1) \\cdot P(D_2 \\mid D_1) = \\frac{3}{8} \\cdot \\frac{2}{7} = \\frac{6}{56} \\approx 0.107$.",
+     "choiceExplanations": [
+      "",
+      "This uses $\\frac{3}{8} \\cdot \\frac{3}{8}$, as if the first charger were replaced; without replacement the second probability is $\\frac{2}{7}$.",
+      "This is the probability that the first charger selected is defective, $\\frac{3}{8}$; the second charger must also be defective.",
+      "This is the probability that exactly one of the two chargers is defective, $2 \\cdot \\frac{3}{8} \\cdot \\frac{5}{7}$."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc8",
+     "number": 8,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.7",
+     "skill": "3.C",
+     "stem": "A building has two security sensors that operate independently. If someone enters, the first sensor detects the person with probability 0.9 and the second detects the person with probability 0.8. What is the probability that at least one of the sensors detects a person who enters?",
+     "choices": [
+      "0.26",
+      "0.72",
+      "0.90",
+      "0.98"
+     ],
+     "correctAnswer": 3,
+     "explanation": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, and independence gives $P(A \\cap B) = (0.9)(0.8) = 0.72$. So $P(A \\cup B) = 0.9 + 0.8 - 0.72 = 0.98$. (Equivalently, $1 - (0.1)(0.2) = 0.98$.)",
+     "choiceExplanations": [
+      "This is the probability that exactly one sensor detects the person, $(0.9)(0.2) + (0.1)(0.8)$.",
+      "This is the probability that both sensors detect the person.",
+      "This is the probability for the first sensor alone; the second sensor adds coverage when the first one misses.",
+      ""
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc9",
+     "number": 9,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.5",
+     "skill": "4.B",
+     "stem": "At a high school, a student is selected at random. Let $F$ be the event that the student is a freshman and $S$ be the event that the student is a senior. Both events have probability greater than 0. Which of the following is true about events $F$ and $S$?",
+     "choices": [
+      "They are independent, because $P(F \\cap S) = 0$.",
+      "They are not independent, because $P(F \\cap S) = 0$ but $P(F) \\cdot P(S) > 0$.",
+      "They are independent only if $P(F) + P(S) = 1$.",
+      "It cannot be determined whether they are independent without the class sizes."
+     ],
+     "correctAnswer": 1,
+     "explanation": "No student is both a freshman and a senior, so $P(F \\cap S) = 0$: the events are mutually exclusive. Independence would require $P(F \\cap S) = P(F) \\cdot P(S)$, which is greater than 0. Equivalently, knowing the student is a freshman changes the probability of being a senior to 0.",
+     "choiceExplanations": [
+      "A joint probability of 0 makes the events mutually exclusive, which is different from independent; here it rules out independence.",
+      "",
+      "Independence depends on $P(F \\cap S) = P(F) \\cdot P(S)$, not on the sum of the probabilities.",
+      "The class sizes are not needed: any positive probabilities give $P(F) \\cdot P(S) > 0 = P(F \\cap S)$."
+     ]
+    },
+    {
+     "id": "stat-u2-t1-mc10",
+     "number": 10,
+     "type": "multiple-choice",
+     "points": 1,
+     "topic": "2.6",
+     "skill": "3.C",
+     "stem": "A factory produces parts, and 4% of them are defective. An automatic inspection flags 95% of the defective parts and also flags 10% of the parts that are not defective. A part is selected at random and is flagged. What is the probability that the part is defective?",
+     "choices": [
+      "0.038",
+      "0.134",
+      "0.284",
+      "0.950"
+     ],
+     "correctAnswer": 2,
+     "explanation": "$P(\\text{defective} \\cap \\text{flagged}) = (0.04)(0.95) = 0.038$ and $P(\\text{flagged}) = 0.038 + (0.96)(0.10) = 0.134$. So $P(\\text{defective} \\mid \\text{flagged}) = \\frac{0.038}{0.134} \\approx 0.284$.",
+     "choiceExplanations": [
+      "This is $P(\\text{defective} \\cap \\text{flagged})$, the joint probability.",
+      "This is $P(\\text{flagged})$, the probability that a randomly selected part is flagged.",
+      "",
+      "This is $P(\\text{flagged} \\mid \\text{defective})$, the conditional probability in the other direction."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "title": "Section II: Free Response",
+   "points": 5,
+   "directions": "Show all of your work. For each calculation, show the expression or rule you use, the values you substitute, and your answer. Clearly explain your reasoning and state conclusions in context. Label your answers by part and subpart (for example, A (i)).",
+   "questions": [
+    {
+     "id": "stat-u2-t1-frq1",
+     "number": 1,
+     "type": "free-response",
+     "title": "Theater ticket buyers",
+     "topics": [
+      "2.3",
+      "2.4",
+      "2.6",
+      "2.7"
+     ],
+     "stem": "A community theater surveyed a random sample of 300 people who bought tickets last season. Each buyer was classified by ticket type (single-show ticket or season pass) and by how the ticket was purchased (online, at the box office, or by phone). The results are shown in the table.",
+     "table": {
+      "columns": [
+       "Ticket type",
+       "Online",
+       "Box office",
+       "Phone",
+       "Total"
+      ],
+      "rows": [
+       [
+        "Single-show ticket",
+        "90",
+        "60",
+        "30",
+        "180"
+       ],
+       [
+        "Season pass",
+        "85",
+        "15",
+        "20",
+        "120"
+       ],
+       [
+        "Total",
+        "175",
+        "75",
+        "50",
+        "300"
+       ]
+      ]
+     },
+     "parts": [
+      {
+       "label": "A",
+       "prompt": "Suppose one of the 300 surveyed buyers is selected at random.",
+       "subparts": [
+        {
+         "label": "i",
+         "points": 1,
+         "topic": "2.7",
+         "skill": "3.C",
+         "prompt": "Calculate the probability that the selected buyer purchased online or has a season pass. Show your work.",
+         "solution": "$P(\\text{online} \\cup \\text{season}) = P(\\text{online}) + P(\\text{season}) - P(\\text{online} \\cap \\text{season}) = \\frac{175}{300} + \\frac{120}{300} - \\frac{85}{300} = \\frac{210}{300} = 0.70$.",
+         "scoring": [
+          {
+           "points": 1,
+           "criterion": "Correct probability 0.70 with supporting work"
+          }
+         ],
+         "scoringNotes": [
+          "Responses that earn this point: a correct expression with the values substituted and the answer 0.70, for example $\\frac{175}{300} + \\frac{120}{300} - \\frac{85}{300} = 0.70$, or a count of the buyers in the union, $\\frac{90 + 85 + 15 + 20}{300} = \\frac{210}{300} = 0.70$.",
+          "Responses that do not earn this point: the answer 0.70 with no supporting work; $\\frac{175 + 120}{300} \\approx 0.983$ (the 85 online season-pass holders are counted twice); $\\frac{85}{300}$ (the intersection, not the union)."
+         ]
+        },
+        {
+         "label": "ii",
+         "points": 1,
+         "topic": "2.6",
+         "skill": "3.C",
+         "prompt": "Calculate the probability that the selected buyer has a season pass, given that the buyer purchased online. Show your work.",
+         "solution": "$P(\\text{season} \\mid \\text{online}) = \\frac{P(\\text{season} \\cap \\text{online})}{P(\\text{online})} = \\frac{85/300}{175/300} = \\frac{85}{175} \\approx 0.486$.",
+         "scoring": [
+          {
+           "points": 1,
+           "criterion": "Correct conditional probability $\\frac{85}{175} \\approx 0.486$ with supporting work"
+          }
+         ],
+         "scoringNotes": [
+          "Responses that earn this point: $\\frac{85}{175}$ or $\\frac{85/300}{175/300}$, with the answer approximately 0.486 (0.49 is acceptable).",
+          "Responses that do not earn this point: the answer with no supporting work; $\\frac{85}{120} \\approx 0.708$ (this is $P(\\text{online} \\mid \\text{season})$); $\\frac{85}{300} \\approx 0.283$ (the joint probability)."
+         ]
+        },
+        {
+         "label": "iii",
+         "points": 1,
+         "topic": "2.7",
+         "skill": "4.B",
+         "prompt": "Determine whether the events \"the buyer has a season pass\" and \"the buyer purchased by phone\" are independent. Justify your answer.",
+         "solution": "$P(\\text{season} \\mid \\text{phone}) = \\frac{20}{50} = 0.40$ and $P(\\text{season}) = \\frac{120}{300} = 0.40$. Because $P(\\text{season} \\mid \\text{phone}) = P(\\text{season})$, knowing that a buyer purchased by phone does not change the probability that the buyer has a season pass, so the events are independent.",
+         "scoring": [
+          {
+           "points": 1,
+           "criterion": "Concludes the events are independent, with a correct comparison of probabilities"
+          }
+         ],
+         "scoringNotes": [
+          "Responses that earn this point: a correct comparison with values and the conclusion \"independent\": $P(\\text{season} \\mid \\text{phone}) = \\frac{20}{50} = 0.40 = P(\\text{season}) = \\frac{120}{300}$; or $P(\\text{phone} \\mid \\text{season}) = \\frac{20}{120} = \\frac{1}{6} = P(\\text{phone}) = \\frac{50}{300}$; or $P(\\text{season} \\cap \\text{phone}) = \\frac{20}{300} \\approx 0.0667 = P(\\text{season}) \\cdot P(\\text{phone}) = (0.40)\\left(\\frac{1}{6}\\right)$.",
+          "Responses that do not earn this point: a conclusion with no comparison; \"not independent because a buyer can have a season pass and buy by phone\" (this confuses independence with mutual exclusivity); a comparison of two unrelated probabilities, such as $P(\\text{season} \\mid \\text{phone})$ with $P(\\text{phone})$."
+         ]
+        }
+       ],
+       "points": 3
+      },
+      {
+       "label": "B",
+       "prompt": "The theater's director claims that 40% of all ticket buyers have season passes. A staff member assumed the director's claim is true and simulated selecting random samples of 10 ticket buyers. For each simulated buyer, a random integer from 1 to 10 was generated, with 1 to 4 representing a season-pass holder and 5 to 10 representing a single-show buyer. The staff member ran 200 trials and recorded the number of season-pass holders in each simulated sample of 10. The results are shown in the table.",
+       "table": {
+        "columns": [
+         "Season-pass holders in the sample of 10",
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10",
+         "Total"
+        ],
+        "rows": [
+         [
+          "Number of trials",
+          "1",
+          "9",
+          "23",
+          "44",
+          "49",
+          "41",
+          "23",
+          "7",
+          "2",
+          "1",
+          "0",
+          "200"
+         ]
+        ]
+       },
+       "subparts": [
+        {
+         "label": "i",
+         "points": 1,
+         "topic": "2.3",
+         "skill": "3.C",
+         "prompt": "Use the simulation results to estimate the probability that a random sample of 10 ticket buyers includes 8 or more season-pass holders, assuming the director's claim is true.",
+         "solution": "In 2 + 1 + 0 = 3 of the 200 trials, the simulated sample included 8 or more season-pass holders. The estimated probability is $\\frac{3}{200} = 0.015$.",
+         "scoring": [
+          {
+           "points": 1,
+           "criterion": "Correct estimate $\\frac{3}{200} = 0.015$"
+          }
+         ],
+         "scoringNotes": [
+          "Responses that earn this point: $\\frac{2 + 1 + 0}{200} = \\frac{3}{200} = 0.015$, or the answer 0.015 with the counts 2, 1, and 0 identified.",
+          "Responses that do not earn this point: $\\frac{2}{200} = 0.01$ (exactly 8 only); $\\frac{10}{200} = 0.05$ (7 or more); a probability calculated from a formula instead of from the simulation results."
+         ]
+        },
+        {
+         "label": "ii",
+         "points": 1,
+         "topic": "2.3",
+         "skill": "4.B",
+         "prompt": "In a random sample of 10 ticket buyers this month, 8 had season passes. Does this result give reason to doubt the director's claim? Justify your answer using your estimate from part B (i).",
+         "solution": "Yes. If 40% of all ticket buyers had season passes, a random sample of 10 with 8 or more season-pass holders would happen in only about 1.5% of samples (3 of 200 simulated samples). Because this result would be very unusual if the claim were true, it gives reason to doubt the director's claim (it suggests the proportion of season-pass holders is greater than 40%).",
+         "scoring": [
+          {
+           "points": 1,
+           "criterion": "Concludes there is reason to doubt the claim, justified by the small estimated probability under the claim"
+          }
+         ],
+         "scoringNotes": [
+          "Responses that earn this point: \"yes\" (or \"the claim is doubtful\"), with reasoning that 8 or more season-pass holders is unlikely (about 0.015) when the claim is true. A response that reads a large estimate from part B (i) correctly as \"no reason to doubt\" also earns this point.",
+          "Responses that do not earn this point: a conclusion that does not refer to the estimated probability; a statement that the sample proves the claim is false; reasoning that 8 of 10 is 80%, which is not 40%, without considering how likely such a sample is if the claim is true."
+         ]
+        }
+       ],
+       "points": 2
+      }
+     ],
+     "points": 5
+    }
+   ]
+  }
+ ],
+ "reviewGuide": {
+  "title": "Review guide: Probability (Topics 2.3 to 2.7)",
+  "intro": "This guide covers the probability topics on the test: simulation, basic probability rules, mutually exclusive events, conditional probability, and independence and unions. A graphing calculator and the AP formula sheet are allowed on the test. The examples here are different from the test questions.",
+  "sections": [
+   {
+    "topic": "2.3",
+    "title": "Estimating probabilities using simulation",
+    "points": [
+     "A random process produces results determined by chance. An outcome is the result of one trial; an event is a collection of outcomes.",
+     "The probability of an event is its long-run relative frequency: the proportion of times it happens over a very large number of trials.",
+     "Law of large numbers: for independent trials, the relative frequency of an event gets closer and closer to a single value (the probability) as the number of trials increases. It says nothing about the short run, and outcomes are never \"due\".",
+     "To simulate: (1) assign values to outcomes so each has the correct probability, (2) describe one trial and what you record, (3) run many trials, (4) estimate the probability as (number of trials in which the event happened) / (total number of trials)."
+    ],
+    "example": {
+     "prompt": "A spinner lands on red with probability 0.25. Describe how to use random digits to simulate one spin, and estimate the probability of at least 2 reds in 3 spins if 50 simulated trials of 3 spins gave at least 2 reds in 8 trials.",
+     "solution": "Use pairs of digits: 00 to 24 is red and 25 to 99 is not red, so red has probability $\\frac{25}{100} = 0.25$. Read three pairs for one trial and record whether at least 2 are red. Estimate: $\\frac{8}{50} = 0.16$. (The exact value is about 0.156; more trials would bring the estimate closer.)"
+    },
+    "mistakes": [
+     "Assigning digits that give the wrong probability (00 to 25 is 26 values, not 25).",
+     "Reading a short-run result as a guarantee, or believing a result is \"due\" after a streak.",
+     "Counting \"more than\" as \"at least\" (or the reverse) when reading simulation tables."
+    ]
+   },
+   {
+    "topic": "2.4",
+    "title": "Introduction to probability",
+    "points": [
+     "The sample space is the set of all possible non-overlapping outcomes; its probability is 1. Every probability is between 0 and 1, inclusive.",
+     "If all outcomes are equally likely, $P(E) = \\frac{\\text{number of outcomes in } E}{\\text{total number of outcomes}}$.",
+     "Complement rule: $P(E') = 1 - P(E)$. Use it for \"not\" and \"at least one\" questions."
+    ],
+    "example": {
+     "prompt": "Two fair six-sided dice are rolled. Find the probability that the sum is at least 3.",
+     "solution": "There are 36 equally likely outcomes, and only (1, 1) has a sum below 3. $P(\\text{sum} \\ge 3) = 1 - P(\\text{sum} = 2) = 1 - \\frac{1}{36} = \\frac{35}{36} \\approx 0.972$."
+    },
+    "mistakes": [
+     "Forgetting that a complement includes every other outcome, not just one other category.",
+     "Giving a probability greater than 1 or less than 0 without noticing."
+    ]
+   },
+   {
+    "topic": "2.5",
+    "title": "Mutually exclusive events",
+    "points": [
+     "The joint probability $P(A \\cap B)$ is the probability that A and B both occur.",
+     "A and B are mutually exclusive (disjoint) if they cannot occur at the same time, which means $P(A \\cap B) = 0$. To justify it, show that the joint probability is 0 (for example, no individual is in both categories).",
+     "Mutually exclusive is not the same as independent. Two mutually exclusive events with positive probabilities are never independent: knowing one happened makes the other impossible."
+    ],
+    "example": {
+     "prompt": "A card is drawn from a standard 52-card deck. Are \"the card is a heart\" and \"the card is a club\" mutually exclusive? Are \"the card is a heart\" and \"the card is a king\" mutually exclusive?",
+     "solution": "No card is both a heart and a club, so $P(\\text{heart} \\cap \\text{club}) = 0$: mutually exclusive. The king of hearts is both a heart and a king, so $P(\\text{heart} \\cap \\text{king}) = \\frac{1}{52} \\ne 0$: not mutually exclusive."
+    },
+    "mistakes": [
+     "Justifying mutual exclusivity with $P(A) + P(B) < 1$ or with $P(A \\cap B) = P(A)P(B)$; only $P(A \\cap B) = 0$ shows it.",
+     "Calling events independent because they \"have nothing in common\"."
+    ]
+   },
+   {
+    "topic": "2.6",
+    "title": "Conditional probability",
+    "points": [
+     "$P(A \\mid B)$ is the probability that A occurs given that B has occurred: $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$.",
+     "In a two-way table, the condition picks the row or column you divide by: $P(A \\mid B) = \\frac{\\text{count in both A and B}}{\\text{count in B}}$.",
+     "General multiplication rule: $P(A \\cap B) = P(A) \\cdot P(B \\mid A)$. Use it for two-stage processes (tree diagrams) and for sampling without replacement.",
+     "$P(A \\mid B)$ and $P(B \\mid A)$ are usually different. Read which event is given."
+    ],
+    "example": {
+     "prompt": "In a group of 120 pets, 70 are dogs and 50 are cats; 28 of the dogs and 30 of the cats live mostly indoors. (a) Find P(indoor | cat). (b) Find P(cat | indoor). (c) Two of the 50 cats are chosen at random without replacement. Find the probability both live mostly indoors.",
+     "solution": "(a) $\\frac{30}{50} = 0.60$. (b) There are $28 + 30 = 58$ indoor pets, so $\\frac{30}{58} \\approx 0.517$. (c) $\\frac{30}{50} \\cdot \\frac{29}{49} = \\frac{870}{2450} \\approx 0.355$."
+    },
+    "mistakes": [
+     "Dividing by the grand total instead of by the count of the given event.",
+     "Reversing the condition: $P(\\text{flagged} \\mid \\text{defective})$ is not $P(\\text{defective} \\mid \\text{flagged})$.",
+     "Using the same probability twice when sampling without replacement."
+    ]
+   },
+   {
+    "topic": "2.7",
+    "title": "Independent events and unions of events",
+    "points": [
+     "A and B are independent if knowing whether A occurred does not change the probability of B: $P(B \\mid A) = P(B)$, equivalently $P(A \\mid B) = P(A)$ or $P(A \\cap B) = P(A) \\cdot P(B)$.",
+     "To justify independence (or dependence), compute both sides of one of these equations with numbers and compare them.",
+     "Addition rule: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$. Subtract the joint probability so outcomes in both events are not counted twice. If A and B are mutually exclusive, $P(A \\cup B) = P(A) + P(B)$.",
+     "For independent events, $P(\\text{at least one}) = 1 - P(\\text{neither})$ is often fastest."
+    ],
+    "example": {
+     "prompt": "A runner's two alarms work independently: the phone alarm goes off with probability 0.95 and the clock alarm with probability 0.70. Find the probability that at least one goes off, and check independence in a table where 30 of 75 band members and 50 of 125 non-band members play a sport.",
+     "solution": "$P(\\text{phone} \\cup \\text{clock}) = 0.95 + 0.70 - (0.95)(0.70) = 0.985$, or $1 - (0.05)(0.30) = 0.985$. For the table: $P(\\text{sport} \\mid \\text{band}) = \\frac{30}{75} = 0.40$ and $P(\\text{sport}) = \\frac{80}{200} = 0.40$, so playing a sport and being in the band are independent."
+    },
+    "mistakes": [
+     "Adding $P(A) + P(B)$ for events that can overlap.",
+     "Multiplying $P(A) \\cdot P(B)$ for events that are not independent.",
+     "Concluding independence or dependence without comparing numbers."
+    ]
+   }
+  ],
+  "workShown": [
+   "On the AP exam, a probability calculation earns credit when it shows the structure of the rule, the values substituted from the problem, and the answer. For example: $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{0.12}{0.40} = 0.30$.",
+   "Name events clearly (for example, $S$ = has a season pass) and answer in context.",
+   "Choosing a rule: \"or\" uses the addition rule; \"and\" uses the multiplication rule (with $P(B \\mid A)$ unless the events are independent); \"given\" or \"of those who\" is a conditional probability; \"not\" or \"at least one\" often uses the complement."
+  ],
+  "checklist": [
+   "I can assign random digits that match a given probability and estimate a probability from simulation results.",
+   "I can explain the law of large numbers and why short-run results vary.",
+   "I can find probabilities, complements, joint probabilities, and conditional probabilities from a two-way table.",
+   "I can justify that two events are mutually exclusive using their joint probability.",
+   "I can use the general multiplication rule for two-stage problems and sampling without replacement.",
+   "I can determine and justify whether two events are independent.",
+   "I can use the addition rule for the union of two events."
+  ]
+ },
+ "sourceType": "original",
+ "isOriginal": true,
+ "licenseOrRights": "Original questions, data, and review material written for StudySprint; all scenarios and data are hypothetical. No College Board questions, stimuli, or scoring guidelines were copied or adapted; the scoring format imitates the general style of AP free-response scoring.",
+ "reviewStatus": "Answers recomputed by tools/checks/recompute/model_exam_stats_u2_test1.py. Not yet reviewed by a statistics teacher.",
+ "blueprint": [
+  {
+   "topic": "2.3",
+   "name": "Estimating Probabilities Using Simulation",
+   "points": 5
+  },
+  {
+   "topic": "2.4",
+   "name": "Introduction to Probability",
+   "points": 1
+  },
+  {
+   "topic": "2.5",
+   "name": "Mutually Exclusive Events",
+   "points": 2
+  },
+  {
+   "topic": "2.6",
+   "name": "Conditional Probability",
+   "points": 4
+  },
+  {
+   "topic": "2.7",
+   "name": "Independent Events and Unions of Events",
+   "points": 3
+  }
+ ]
+}
